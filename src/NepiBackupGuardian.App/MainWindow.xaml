@@ -1,0 +1,164 @@
+<Window x:Class="NepiBackupGuardian.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:NepiBackupGuardian.App.ViewModels"
+        xmlns:views="clr-namespace:NepiBackupGuardian.App.Views"
+        Title="Nepi Backup Guardian"
+        Width="1120"
+        Height="720"
+        MinWidth="860"
+        MinHeight="580"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BrushBgCanvas}"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+            <views:HomeView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BackupWizardViewModel}">
+            <views:BackupWizardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RestoreWizardViewModel}">
+            <views:RestoreWizardView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HistoryViewModel}">
+            <views:HistoryView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+            <views:SettingsView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="236" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Navigation Sidebar -->
+        <Border Grid.Column="0"
+                Background="{StaticResource BrushSidebar}"
+                BorderBrush="{StaticResource BrushBorder}"
+                BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="True">
+                <!-- Brand Header -->
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="18,20,14,22">
+                    <Border Width="42" Height="42" CornerRadius="10" Background="{StaticResource BrushHeroCard}" VerticalAlignment="Center">
+                        <Path Data="{StaticResource IconShield}"
+                              Fill="White"
+                              Width="22" Height="22"
+                              Stretch="Uniform"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="NEPI" FontSize="18" FontWeight="ExtraBold" Foreground="{StaticResource BrushPrimary}" LineHeight="18" />
+                        <TextBlock Text="BACKUP GUARDIAN" FontSize="9.5" FontWeight="Bold" Foreground="{StaticResource BrushTextPrimary}" />
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Footer Version -->
+                <Border DockPanel.Dock="Bottom" Padding="18,12" BorderBrush="{StaticResource BrushBorder}" BorderThickness="0,1,0,0">
+                    <TextBlock Text="v1.0 • Local-only &amp; read-safe" FontSize="11" Foreground="{StaticResource BrushTextMuted}" />
+                </Border>
+
+                <!-- Navigation Buttons -->
+                <StackPanel>
+                    <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                                 IsChecked="{Binding IsHomeSelected, Mode=OneWay}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.Home}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconHome}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Home" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                                 IsChecked="{Binding IsBackupSelected, Mode=OneWay}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.Backup}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconBackup}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="New Backup" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                                 IsChecked="{Binding IsRestoreSelected, Mode=OneWay}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.Restore}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconRestore}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Restore" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                                 IsChecked="{Binding IsHistorySelected, Mode=OneWay}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.History}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconHistory}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Backup History" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+
+                    <Rectangle Height="1" Fill="{StaticResource BrushBorder}" Margin="18,12" />
+
+                    <RadioButton Style="{StaticResource NavRadioButtonStyle}"
+                                 IsChecked="{Binding IsSettingsSelected, Mode=OneWay}"
+                                 Command="{Binding NavigateCommand}"
+                                 CommandParameter="{x:Static vm:AppPage.Settings}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconSettings}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=RadioButton}}" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Center" />
+                            <TextBlock Text="Settings" Margin="12,0,0,0" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- Main Workspace + Status Bar -->
+        <DockPanel Grid.Column="1" LastChildFill="True">
+            <!-- Status Footer Bar -->
+            <Border DockPanel.Dock="Bottom"
+                    Background="{StaticResource BrushSurface}"
+                    BorderBrush="{StaticResource BrushBorder}"
+                    BorderThickness="0,1,0,0"
+                    Padding="24,10">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" VerticalAlignment="Center">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="{StaticResource BrushSuccess}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsStatusBusy}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource BrushPrimary}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsStatusWarning}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource BrushWarning}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsStatusError}" Value="True">
+                                        <Setter Property="Fill" Value="{StaticResource BrushDanger}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="{Binding StatusMessage}"
+                               FontSize="12.5"
+                               Foreground="{StaticResource BrushTextSecondary}"
+                               Margin="10,0,0,0"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+
+            <!-- Active Screen -->
+            <ContentControl Content="{Binding CurrentViewModel}" />
+        </DockPanel>
+    </Grid>
+</Window>

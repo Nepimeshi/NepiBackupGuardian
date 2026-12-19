@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NepiBackupGuardian.App</RootNamespace>
+    <AssemblyName>NepiBackupGuardian.App</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\nepi.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>Nepi Backup Guardian</Product>
+    <Title>Nepi Backup Guardian</Title>
+    <Company>Nepi</Company>
+    <Description>Local-first, SHA-256 verified Windows desktop backup and restoration utility.</Description>
+    <Copyright>Copyright © 2026 Nepi</Copyright>
+    <Optimize Condition="'$(Configuration)' == 'Release'">true</Optimize>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\nepi.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NepiBackupGuardian.Core\NepiBackupGuardian.Core.csproj" />
+    <ProjectReference Include="..\NepiBackupGuardian.Infrastructure\NepiBackupGuardian.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,71 @@
+## .NET / Visual Studio / Windows build artifacts
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+*.rsuser
+*.cache
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+artifacts/
+TestResults/
+coverage/
+
+## Published release binaries (distribute via GitHub Releases, never commit)
+publish/
+dist/
+releases/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.msix
+*.zip
+*.7z
+
+## Application state, backups, manifests & private reports
+settings.json
+backup-catalog.json
+manifest.json
+manifest.tmp.json
+restore-report.json
+restore-report.tmp.json
+restore-reports/
+NepiBackup_*/
+NepiData/
+*.part
+*.tmp
+*.bak
+
+## Temporary test artifacts & scratch files
+scratch/
+temp/
+tmp/
+*.log
+
+## Secrets & local environment
+.env
+.env.*
+*.pfx
+*.snk
+*.key
+*.pem
+*.p12
+secrets.json
+
+## OS junk
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

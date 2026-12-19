@@ -1,0 +1,33 @@
+name: Feature Request
+description: Suggest an enhancement or improvement for Nepi Backup Guardian.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nepi Backup Guardian focuses on local, safe, verifiable Windows backups before reinstalls and technician workflows.
+        Please keep proposals aligned with our safety requirements (never delete originals, never silently overwrite, minimal dependencies).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Goal
+      description: What real-world workflow problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the behavior you would like to see.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Data-Integrity & Safety Considerations
+      description: Could this affect original files, overwrite protection, manifests, or restore path safety?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered

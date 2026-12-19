@@ -1,0 +1,68 @@
+name: Bug Report
+description: Report a defect, unexpected error, UI glitch, or integrity issue.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do **not** attach personal files, real backups, unredacted manifests, or sensitive paths.
+        If this is a security vulnerability, please follow `SECURITY.md` instead of opening a public issue.
+  - type: input
+    id: version
+    attributes:
+      label: Application Version
+      placeholder: e.g., 1.0.0-rc.2
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Windows Version & Display Scaling
+      placeholder: e.g., Windows 11 24H2 x64, 150% DPI
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Backup Engine / Copy / Verification
+        - Restore Engine / Conflicts / Path Validation
+        - Backup Discovery / History / Drive Identity
+        - FAT32 Limit Enforcement
+        - WPF UI / Animations / Layout
+        - Packaging / Self-Contained Launch
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the defect clearly, including exact error messages and destination filesystem (NTFS, FAT32, exFAT).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Privacy Check
+      options:
+        - label: I removed personal usernames, private paths, and file contents from this report.
+          required: true

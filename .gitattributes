@@ -1,0 +1,31 @@
+# Auto-detect text files and normalize line endings
+* text=auto
+
+# C# / .NET / XML / XAML
+*.cs text diff=csharp eol=lf
+*.csproj text eol=lf
+*.sln text eol=crlf
+*.xaml text eol=lf
+*.manifest text eol=lf
+*.config text eol=lf
+*.json text eol=lf
+*.editorconfig text eol=lf
+
+# Documentation & GitHub metadata
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+LICENSE* text eol=lf
+
+# Windows PowerShell scripts
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.gif binary
+*.webp binary
